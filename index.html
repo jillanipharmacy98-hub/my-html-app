@@ -5315,4 +5315,18 @@ document.querySelector('.tabs').prepend(b);
 })();
 </script>
 <!-- JMC&P CLINIC ADD-ON END -->
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("Offline mode enabled");
+      })
+      .catch(error => {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
+</script>
 </body></html>
